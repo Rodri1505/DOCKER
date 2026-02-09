@@ -1,0 +1,69 @@
+
+
+services:
+  ca:
+    image: ubuntu:20.04
+    container_name: ca
+    volumes:
+      - ./work:/work
+    tty: true
+    command: >
+      bash -c "
+        apt update &&
+        apt install -y openssl &&
+        mkdir -p /work/csrs /work/certs /work/signed_docs /work/documents &&
+        tail -f /dev/null
+      "
+
+  ra:
+    image: ubuntu:20.04
+    container_name: ra
+    volumes:
+      - ./work:/work
+    tty: true
+    command: >
+      bash -c "
+        apt update &&
+        apt install -y openssl &&
+        mkdir -p /work/csrs &&
+        tail -f /dev/null
+      "
+
+  va:
+    image: ubuntu:20.04
+    container_name: va
+    volumes:
+      - ./work:/work
+    tty: true
+    command: >
+      bash -c "
+        apt update &&
+        apt install -y openssl &&
+        tail -f /dev/null
+      "
+
+  sender:
+    image: ubuntu:20.04
+    container_name: sender
+    volumes:
+      - ./work:/work
+    tty: true
+    command: >
+      bash -c "
+        apt update &&
+        apt install -y openssl &&
+        tail -f /dev/null
+      "
+
+  recipient:
+    image: ubuntu:20.04
+    container_name: recipient
+    volumes:
+      - ./work:/work
+    tty: true
+    command: >
+      bash -c "
+        apt update &&
+        apt install -y openssl &&
+        tail -f /dev/null
+      "

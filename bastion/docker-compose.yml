@@ -1,0 +1,43 @@
+version: '3.8'
+services:
+  bastion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bastion
+    ports:
+      - "2222:22"
+    volumes:
+      - ./bastion_home:/home
+    networks:
+      - internal_net
+    restart: unless-stopped
+  server1:
+    image: linuxserver/openssh-server
+    container_name: server1
+    environment:
+      - PUID=1001
+      - PGID=1001
+      - TZ=Europe/Madrid
+      - PASSWORD_ACCESS=true
+      - USER_NAME=web
+      - USER_PASSWORD=webpass
+    networks:
+      - internal_net
+    restart: unless-stopped
+  server2:
+    image: linuxserver/openssh-server
+    container_name: server2
+    environment:
+      - PUID=1002
+      - PGID=1002
+      - TZ=Europe/Madrid
+      - PASSWORD_ACCESS=true
+      - USER_NAME=db
+      - USER_PASSWORD=dbpass
+    networks:
+      - internal_net
+    restart: unless-stopped
+networks:
+  internal_net:
+    driver: bridge

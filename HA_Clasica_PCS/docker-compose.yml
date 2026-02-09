@@ -1,0 +1,86 @@
+services:
+  node1:
+    build: ./pcsnode
+    container_name: node1
+    hostname: node1
+    privileged: true
+    command: ["/sbin/init"]
+    stdin_open: true
+    tty: true
+    tmpfs:
+      - /run
+      - /tmp
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    extra_hosts:
+      - "node1:172.19.0.11"
+      - "node2:172.19.0.12"
+      - "node3:172.19.0.13"
+    networks:
+      hbnet:
+        ipv4_address: 172.19.0.11
+      svcnet:
+        ipv4_address: 172.18.0.11
+  node2:
+    build: ./pcsnode
+    container_name: node2
+    hostname: node2
+    privileged: true
+    command: ["/sbin/init"]
+    stdin_open: true
+    tty: true
+    tmpfs:
+      - /run
+      - /tmp
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    extra_hosts:
+      - "node1:172.19.0.11"
+      - "node2:172.19.0.12"
+      - "node3:172.19.0.13"
+    networks:
+      hbnet:
+        ipv4_address: 172.19.0.12
+      svcnet:
+        ipv4_address: 172.18.0.12
+  node3:
+    build: ./pcsnode
+    container_name: node3
+    hostname: node3
+    privileged: true
+    command: ["/sbin/init"]
+    stdin_open: true
+    tty: true
+    tmpfs:
+      - /run
+      - /tmp
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    extra_hosts:
+      - "node1:172.19.0.11"
+      - "node2:172.19.0.12"
+      - "node3:172.19.0.13"
+    networks:
+      hbnet:
+        ipv4_address: 172.19.0.13
+      svcnet:
+        ipv4_address: 172.18.0.13
+  client:
+    image: curlimages/curl:8.7.1
+    container_name: client
+    hostname: client
+    networks:
+      svcnet:
+        ipv4_address: 172.18.0.50
+    command: ["sleep", "infinity"]
+networks:
+  hbnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.19.0.0/24
+  svcnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.18.0.0/24

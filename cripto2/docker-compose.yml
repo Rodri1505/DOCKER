@@ -1,0 +1,49 @@
+services:
+    orion:
+        image: ubuntu:24.04
+        container_name: orion_crypto
+        environment: [ 'DEBIAN_FRONTEND=noninteractive' ]
+        working_dir: /work
+        command: >
+            bash -lc 'apt-get update &&
+            apt-get install -y --no-install-recommends gnupg ca-certificates coreutils pinentry-curses &&
+            echo READY && sleep infinity'
+        volumes: [ './work:/work' ]
+        healthcheck:
+            test: ['CMD-SHELL', 'command -v gpg >/dev/null 2>&1 || exit 1']
+            interval: 10s
+            timeout: 5s
+            retries: 10
+            start_period: 20s
+    vega:
+        image: ubuntu:24.04
+        container_name: vega_crypto
+        environment: [ 'DEBIAN_FRONTEND=noninteractive' ]
+        working_dir: /work
+        command: >
+            bash -lc 'apt-get update &&
+            apt-get install -y --no-install-recommends gnupg ca-certificates coreutils pinentry-curses &&
+            echo READY && sleep infinity'
+        volumes: [ './work:/work' ]
+        healthcheck:
+            test: ['CMD-SHELL', 'command -v gpg >/dev/null 2>&1 || exit 1']
+            interval: 10s
+            timeout: 5s
+            retries: 10
+            start_period: 20s
+    lyra:
+        image: ubuntu:24.04
+        container_name: lyra_crypto
+        environment: [ 'DEBIAN_FRONTEND=noninteractive' ]
+        working_dir: /work
+        command: >
+            bash -lc 'apt-get update &&
+            apt-get install -y --no-install-recommends gnupg ca-certificates coreutils pinentry-curses &&
+            echo READY && sleep infinity'
+        volumes: [ './work:/work' ]
+        healthcheck:
+            test: ['CMD-SHELL', 'command -v gpg >/dev/null 2>&1 || exit 1']
+            interval: 10s
+            timeout: 5s
+            retries: 10
+            start_period: 20s

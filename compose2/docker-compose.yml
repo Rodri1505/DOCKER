@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  servidor1:
+    image: ubuntu:20.04
+    container_name: servidor1
+    ports:
+      - "8090:80"
+    networks:
+      - red_lab2
+    command: bash -c "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y apache2 curl && service apache2 start && echo 'Servidor 1 listo' && tail -f /var/log/apache2/access.log"
+
+  servidor2:
+    image: ubuntu:20.04
+    container_name: servidor2
+    ports:
+      - "8091:80"
+    networks:
+      - red_lab2
+    command: bash -c "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y apache2 curl && service apache2 start && echo 'Servidor 2 listo' && tail -f /var/log/apache2/access.log"
+
+  cliente1:
+    image: ubuntu:20.04
+    container_name: cliente1
+    networks:
+      - red_lab2
+    depends_on:
+      - servidor1
+      - servidor2
+    tty: true
+    command: bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+
+  cliente2:
+    image: ubuntu:20.04
+    container_name: cliente2
+    networks:
+      - red_lab2
+    depends_on:
+      - servidor1
+      - servidor2
+    tty: true
+    command: bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+
+networks:
+  red_lab2:
+    driver: bridge
